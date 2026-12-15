@@ -30,7 +30,7 @@
     <gerrit-rest-java-client.version>0.9.4.0</gerrit-rest-java-client.version>
     <junit.jupiter.version>5.10.2</junit.jupiter.version>
     <testcontainers.version>2.0.5</testcontainers.version>
-    <jackson.version>2.23</jackson.version>
+    <jackson.version>2.23.1</jackson.version>
     <sonar.version>2.19.0</sonar.version>
 
     <git-code-format-maven-plugin.version>6.1</git-code-format-maven-plugin.version>
@@ -46,6 +46,13 @@
 
   <dependencyManagement>
     <dependencies>
+      <dependency>
+        <groupId>com.fasterxml.jackson</groupId>
+        <artifactId>jackson-bom</artifactId>
+        <version>${jackson.version}</version>
+        <scope>import</scope>
+        <type>pom</type>
+      </dependency>
       <dependency>
         <groupId>io.jenkins.tools.bom</groupId>
         <artifactId>bom-${jenkins.baseline}.x</artifactId>
@@ -212,19 +219,16 @@
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-databind</artifactId>
-      <version>${jackson.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-core</artifactId>
-      <version>${jackson.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
       <groupId>com.fasterxml.jackson.core</groupId>
       <artifactId>jackson-annotations</artifactId>
-      <version>${jackson.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
